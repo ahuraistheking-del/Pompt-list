@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Engineering Directory | Professional Edition</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        :root {
+            --bg-color: #f4f1ea; /* Warmes Beige/Off-white */
+            --text-color: #1a1a1a;
+            --accent-color: #2c2c2c;
+            --secondary-bg: #ffffff;
+            --border-color: #d1cfc7;
+            --header-bg: #1a1a1a;
+            --header-text: #f4f1ea;
+            --master-accent: #8c7e6d; /* Dezentes Braun/Gold-Grau */
+            --ultra-accent: #4a4a4a; /* Dunkles Anthrazit */
+            --success-color: #5a6344; /* Waldgrün für Erfolg */
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: var(--master-accent);
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.7;
+            max-width: 700px;
+            margin: 1.5rem auto 0;
+            font-weight: 300;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .category-section {
+            margin-bottom: 6rem;
+        }
+
+        .category-header {
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .category-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin: 0;
+            color: var(--accent-color);
+        }
+
+        .grid-label {
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            background: var(--accent-color);
+            color: white;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+        }
+
+        .prompt-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .sub-category-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--master-accent);
+            margin: 2rem 0 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .sub-category-title::after {
+            content: "";
+            flex-grow: 1;
+            height: 1px;
+            background: var(--border-color);
+            margin-left: 1rem;
+        }
+
+        .prompt-card {
+            background: var(--secondary-bg);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+
+        .prompt-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            border-color: var(--master-accent);
+        }
+
+        .prompt-card.ultra {
+            border-left: 5px solid var(--ultra-accent);
+        }
+
+        .prompt-card.master {
+            border-left: 5px solid var(--master-accent);
+        }
+
+        .prompt-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .prompt-tag {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 2px;
+        }
+
+        .master .prompt-tag { background: #f0ede6; color: var(--master-accent); }
+        .ultra .prompt-tag { background: #eeeeee; color: var(--ultra-accent); }
+
+        .prompt-content {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            white-space: pre-wrap;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .copy-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--accent-color);
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .copy-btn.copied {
+            background: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+        }
+
+        footer {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 4rem 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Subtle Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .category-header h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>The Prompt Archive</h1>
+    <p>Eine kuratierte Selektion von 50 hochpräzisen Instruktionen für professionelle KI-Workflows. Unterteilt in Master-Level und Ultra-Komplexität.</p>
+</header>
+
+<main>
+    <!-- Kategorie: App Building -->
+    <section class="category-section fade-in">
+        <div class="category-header">
+            <span class="grid-label">Software Engineering</span>
+            <h2>App Building</h2>
+        </div>
+
+        <h3 class="sub-category-title">Master Prompts</h3>
+        <div class="prompt-container">
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 01</span></div>
+                <div class="prompt-content">Entwirf eine skalierbare Microservices-Architektur für eine Fintech-App mit Fokus auf Transaktionssicherheit und Echtzeit-Datenverarbeitung.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 02</span></div>
+                <div class="prompt-content">Erstelle eine detaillierte technische Spezifikation für eine React-Native-App, die Offline-First-Funktionalität und Synchronisierung nutzt.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 03</span></div>
+                <div class="prompt-content">Schreibe eine Anleitung zur Implementierung von OAuth2 mit PKCE in einer Single Page Application (SPA) unter Verwendung von Auth0.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 04</span></div>
+                <div class="prompt-content">Generiere ein Datenbankschema für ein komplexes Projektmanagement-Tool mit Unterstützung für hierarchische Aufgaben und Team-Berechtigungen.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 05</span></div>
+                <div class="prompt-content">Entwickle eine CI/CD-Pipeline-Konfiguration für eine Multi-Environment-Infrastruktur auf AWS unter Verwendung von Terraform.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+        </div>
+
+        <h3 class="sub-category-title">Ultra Mega Prompts</h3>
+        <div class="prompt-container">
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 06</span></div>
+                <div class="prompt-content">Du bist ein Senior Software Architekt. Entwirf ein komplettes Ökosystem für eine On-Demand-Lieferplattform. Die Architektur muss folgende Komponenten enthalten: 1. Eine Kunden-App (React Native) mit Echtzeit-Tracking. 2. Eine Fahrer-App mit Routenoptimierung. 3. Ein Admin-Dashboard (Next.js) für Logistikmanagement. 4. Ein skalierbares Backend (Node.js/Go) mit Microservices. Berücksichtige dabei: Lastverteilung, Caching-Strategien (Redis), Datenbank-Sharding (PostgreSQL) und die Integration von Drittanbietern für Zahlungen (Stripe) und Karten (Google Maps API). Erstelle für jede Komponente die Technologie-Stacks, Sicherheitsprotokolle und eine Roadmap für die Skalierung auf 1 Million Nutzer.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 07</span></div>
+                <div class="prompt-content">Handle als Lead Developer für eine Gesundheits-App. Erstelle ein technisches Blueprint für eine HIPAA-konforme Anwendung zur Fernüberwachung von Patienten. Details: Implementiere Ende-zu-Ende-Verschlüsselung für Patientendaten, ein Rollenbasiertes Zugriffskontrollsystem (RBAC) für Ärzte, Patienten und Administratoren. Beschreibe die Integration von IoT-Geräten (Smartwatches) via Bluetooth Low Energy. Definiere die API-Endpunkte für die Datenerfassung, die Speicherung in einer verschlüsselten MongoDB und die Visualisierung der Trends mittels D3.js. Füge einen Abschnitt über Disaster Recovery und automatisierte Sicherheits-Audits hinzu.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 08</span></div>
+                <div class="prompt-content">Erstelle den kompletten Boilerplate-Code und die Projektstruktur für eine Enterprise-SaaS-Plattform. Framework: Next.js 14 mit App Router. Styling: Tailwind CSS. Datenbank: Prisma mit TiDB. Authentifizierung: NextAuth.js. Features: Multi-Tenancy-Unterstützung (Subdomains), Stripe-Billing-Integration, ein globales State-Management mit Zustand, und ein modulares Komponentensystem basierend auf Shadcn UI. Schreibe die `README.md` mit Setup-Anweisungen, Umgebungsvariablen und einer detaillierten Ordnerstruktur.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 09</span></div>
+                <div class="prompt-content">Entwickle ein KI-gestütztes Code-Review-System als GitHub Action. Das System soll Pull Requests analysieren auf: 1. Sicherheitslücken (OWASP Top 10). 2. Performance-Engpässe. 3. Einhaltung von Coding-Standards (Clean Code). Nutze die OpenAI API für die Analyse und generiere automatisierte Kommentare direkt im PR. Beschreibe die gesamte Logik in Python, inklusive Fehlerbehandlung, Token-Management und einer Zusammenfassung der Änderungen für den Reviewer.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 10</span></div>
+                <div class="prompt-content">Konzipiere ein dezentrales Marktplatz-Protokoll auf der Ethereum-Blockchain. Erstelle die Smart Contracts in Solidity für: 1. Ein Treuhand-System (Escrow). 2. Ein Reputationssystem für Käufer und Verkäufer. 3. Die Token-Ökonomie für Plattform-Belohnungen. Dokumentiere die Sicherheitsmaßnahmen gegen Reentrancy-Angriffe, die Gas-Optimierung und den Deployment-Prozess mit Hardhat. Erstelle zudem ein Frontend-Konzept mit Ethers.js zur Interaktion mit den Contracts.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kategorie: KI-Websites -->
+    <section class="category-section fade-in">
+        <div class="category-header">
+            <span class="grid-label">AI Integration</span>
+            <h2>KI-Websites & Strategie</h2>
+        </div>
+
+        <h3 class="sub-category-title">Master Prompts</h3>
+        <div class="prompt-container">
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 11</span></div>
+                <div class="prompt-content">Entwirf eine Conversion-optimierte Landingpage für ein KI-Tool, das automatisch SEO-Texte generiert, inklusive Sektions-Struktur.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 12</span></div>
+                <div class="prompt-content">Erstelle eine UI-Design-System-Dokumentation für eine KI-Plattform, die dunkle Modi und Datenvisualisierung priorisiert.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 13</span></div>
+                <div class="prompt-content">Schreibe einen Marketing-Funnel für eine KI-gestützte Video-Editing-Software, von Social Media Ads bis zur Dankesseite.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 14</span></div>
+                <div class="prompt-content">Entwickle ein Onboarding-Konzept für eine komplexe KI-Analyse-Plattform, um die Time-to-Value für neue Nutzer zu minimieren.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 15</span></div>
+                <div class="prompt-content">Analysiere die UX von drei führenden KI-Chatbot-Plattformen und erstelle einen Bericht über Best Practices für Interface-Design.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+        </div>
+
+        <h3 class="sub-category-title">Ultra Mega Prompts</h3>
+        <div class="prompt-container">
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 16</span></div>
+                <div class="prompt-content">Du bist ein Growth Hacker und UX-Experte. Erstelle eine umfassende Strategie für den Launch einer KI-gestützten Personal-Branding-Plattform. Die Website muss: 1. Eine psychologisch optimierte Hero-Section haben (AIDA-Modell). 2. Eine interaktive Demo der KI-Funktionen direkt im Browser bieten. 3. Social Proof durch dynamische Testimonials und Fallstudien integrieren. 4. Ein Preismodell enthalten, das Freemium und Enterprise-Optionen abdeckt. Erstelle den kompletten Copywriting-Text für alle 5 Hauptseiten, definiere die technischen Anforderungen für die Integration der LLM-Backend-Schnittstelle und entwirf eine E-Mail-Marketing-Sequenz für die Nutzeraktivierung.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 17</span></div>
+                <div class="prompt-content">Konzipiere eine 'KI-as-a-Service'-Plattform für mittelständische Unternehmen. Die Website soll nicht nur die Produkte verkaufen, sondern als Wissens-Hub fungieren. Erstelle: 1. Eine Content-Strategie für einen Blog, der komplexe KI-Themen einfach erklärt. 2. Ein interaktives Tool (ROI-Rechner), das zeigt, wie viel Zeit/Geld ein Unternehmen durch KI spart. 3. Ein Partner-Portal für Agenturen. Beschreibe das Design (clean, professionell, Vertrauen erweckend), die Informationsarchitektur und die SEO-Strategie für Keywords wie 'KI-Integration für Unternehmen'.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 18</span></div>
+                <div class="prompt-content">Erstelle ein vollständiges Brand-Identity-Manual für ein KI-Startup im Bereich Cybersicherheit. Dies umfasst: Markenwerte, Tonfall der Kommunikation (Voice & Tone), Logo-Konzept (abstrakt, Sicherheit symbolisierend), Farbpalette (kein Blau/Lila, nutze stattdessen tiefes Smaragdgrün und Platin), Typografie und Bildsprache. Generiere darauf basierend das Layout für die Homepage, inklusive technischer Illustrationen, die zeigen, wie die KI Bedrohungen in Echtzeit erkennt.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 19</span></div>
+                <div class="prompt-content">Entwickle ein technisches und visuelles Konzept für eine Website, die KI-generierte Kunst kuratiert und als NFTs verkauft. Die Seite benötigt: 1. Eine Galerie mit High-End-Filtern. 2. Eine Künstler-Profilseite mit Statistiken. 3. Eine Integration von Web3-Wallets. Beschreibe den User Flow vom Entdecken eines Kunstwerks bis zum Kauf, die Backend-Logik für das Minting und das visuelle Design, das Kunst und Technologie nahtlos verbindet.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 20</span></div>
+                <div class="prompt-content">Schreibe ein Whitepaper-Konzept für ein KI-Protokoll, das auf der Website als Lead-Magnet dient. Das Thema ist 'Die Zukunft der dezentralen KI-Rechenleistung'. Gliedere das Whitepaper in: Executive Summary, Problemstellung (Zentralisierung von KI), Die Lösung (Dezentrales Netzwerk), Technische Architektur, Tokenomics und Roadmap. Erstelle zusätzlich die Landingpage-Copy, die Nutzer dazu bringt, ihre E-Mail-Adresse für den Download zu hinterlassen.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kategorie: Websites (Nicht nach KI aussehend) -->
+    <section class="category-section fade-in">
+        <div class="category-header">
+            <span class="grid-label">Classic Design</span>
+            <h2>Authentisches Webdesign</h2>
+        </div>
+
+        <h3 class="sub-category-title">Master Prompts</h3>
+        <div class="prompt-container">
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 21</span></div>
+                <div class="prompt-content">Entwirf ein Branding-Konzept für eine Luxus-Uhrenmanufaktur, das auf Erbe, Präzision und handwerkliche Exzellenz setzt.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 22</span></div>
+                <div class="prompt-content">Schreibe die Website-Texte für ein Architekturbüro, das sich auf nachhaltiges Bauen mit Holz spezialisiert hat.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 23</span></div>
+                <div class="prompt-content">Erstelle ein Layout-Design für ein Online-Magazin für Slow Living und analoge Fotografie.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 24</span></div>
+                <div class="prompt-content">Entwickle eine Content-Strategie für ein traditionelles Weingut, um eine jüngere, qualitätsbewusste Zielgruppe anzusprechen.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 25</span></div>
+                <div class="prompt-content">Generiere ein Farbschema und Design-Richtlinien für eine Anwaltskanzlei, die Modernität und Diskretion ausstrahlen soll.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+        </div>
+
+        <h3 class="sub-category-title">Ultra Mega Prompts</h3>
+        <div class="prompt-container">
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 26</span></div>
+                <div class="prompt-content">Erstelle ein komplettes digitales Konzept für ein familiengeführtes Boutique-Hotel in den Alpen. Die Website darf absolut nicht nach 'Template' oder 'KI' aussehen. Fokus: 1. Storytelling über die Geschichte der Familie. 2. Großflächige, authentische Fotografie (beschreibe die Bildsprache). 3. Ein nahtloses, aber diskretes Buchungssystem. Nutze eine Farbpalette aus warmen Erdtönen, Schiefergrau und Leinenweiß. Erstelle die Texte für die Startseite, die Zimmerbeschreibungen (emotionsgeladen) und eine Seite über lokale Kulinarik. Das Design soll Ruhe und Exklusivität vermitteln.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 27</span></div>
+                <div class="prompt-content">Entwirf die Online-Präsenz für eine exklusive Möbel-Manufaktur. Das Konzept basiert auf 'Stiller Luxus'. Beschreibe: 1. Die Typografie (Serif-Schriften für Eleganz). 2. Den Einsatz von Weißraum (Negative Space). 3. Die Produktpräsentation als Kunstobjekte. Erstelle eine Struktur für eine 'Werkstatt'-Seite, die den Herstellungsprozess im Detail zeigt (Handarbeit, Materialauswahl). Schreibe einen Blog-Post-Entwurf über 'Die Beständigkeit von Design in einer schnelllebigen Welt'.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 28</span></div>
+                <div class="prompt-content">Konzipiere eine Website für einen High-End-Interior-Designer. Die Seite soll wie ein hochwertiger Bildband (Coffee Table Book) wirken. Erstelle: 1. Ein Navigationskonzept, das fast unsichtbar ist. 2. Ein Portfolio-Layout, das Projekte in Kapiteln erzählt. 3. Eine Kontaktseite, die wie eine persönliche Einladung wirkt. Vermeide alle modernen Web-Trends wie Neonfarben, schwebende Buttons oder Standard-Icons. Nutze stattdessen klassische Layout-Prinzipien aus dem Print-Design.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 29</span></div>
+                <div class="prompt-content">Erstelle ein Marketing- und Design-Konzept für eine Bio-Kosmetikmarke, die auf wissenschaftlicher Forschung und alten Heilpflanzen basiert. Die Website muss Vertrauen und Reinheit ausstrahlen. Details: 1. Eine Inhaltsstoff-Enzyklopädie mit botanischen Illustrationen. 2. Ein Quiz zur Hautanalyse, das sich wie ein persönliches Beratungsgespräch anfühlt. 3. Ein minimalistisches Shop-System. Beschreibe die Tonalität der Texte: sachlich, aber warm und einladend.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 30</span></div>
+                <div class="prompt-content">Entwickle das Branding und die Website für ein privates Family Office (Vermögensverwaltung). Zielgruppe: Ultra-High-Net-Worth Individuals. Das Design muss absolute Seriosität, Beständigkeit und globale Vernetzung signalisieren. Nutze eine Farbpalette aus Tiefschwarz, Bronze und Pergament. Erstelle die Struktur für eine passwortgeschützte Client-Area und schreibe die Texte für die 'Philosophie'-Seite, die den langfristigen Erhalt von Werten über Generationen hinweg betont.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kategorie: Bildgenerierung -->
+    <section class="category-section fade-in">
+        <div class="category-header">
+            <span class="grid-label">Visual Arts</span>
+            <h2>Bildgenerierung</h2>
+        </div>
+
+        <h3 class="sub-category-title">Master Prompts</h3>
+        <div class="prompt-container">
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 31</span></div>
+                <div class="prompt-content">Ein hyperrealistisches Stillleben im Stil alter flämischer Meister, Fokus auf Lichtbrechung in einem Weinglas und Textur von Früchten.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 32</span></div>
+                <div class="prompt-content">Cineastische Street Photography in Tokio bei Regen, Neon-Reflektionen auf dem Asphalt, 35mm Film-Look, tiefe Schatten.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 33</span></div>
+                <div class="prompt-content">Eine architektonische Außenaufnahme eines brutalistischen Betongebäudes im Nebel, minimalistisch, dramatisches Licht-Schatten-Spiel.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 34</span></div>
+                <div class="prompt-content">Ein Porträt einer jungen Frau in traditioneller Kleidung, aufgenommen mit einer Hasselblad, weiches natürliches Licht, extrem hoher Detailgrad.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 35</span></div>
+                <div class="prompt-content">Eine surreale Landschaft, in der Wüstensand in kristallblaues Wasser übergeht, weiche Übergänge, verträumte Atmosphäre.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+        </div>
+
+        <h3 class="sub-category-title">Ultra Mega Prompts</h3>
+        <div class="prompt-container">
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 36</span></div>
+                <div class="prompt-content">Erstelle ein visuelles Meisterwerk: Eine epische Schlachtszene aus einem vergessenen Mythos. Stil: Eine Mischung aus Rembrandt's Chiaroscuro und modernem Concept Art von Simon Stålenhag. Details: 1. Im Vordergrund ein Krieger in detaillierter, leicht korrodierter Rüstung, der ein glühendes Schwert hält. 2. Im Hintergrund gewaltige, schattenhafte Kreaturen, die aus einem violetten Nebel auftauchen (achte darauf, dass das Violett nur ein Akzent ist). 3. Die Beleuchtung erfolgt durch Blitze und das Schwert, was dramatische Schatten wirft. 4. Atmosphäre: Düster, heroisch, verzweifelt. Kamera: Weitwinkel, tiefe Perspektive, 8k Auflösung, Unreal Engine 5 Render-Stil.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 37</span></div>
+                <div class="prompt-content">Generiere eine Serie von High-End-Modefotografien. Thema: 'Die Symbiose von Natur und High-Tech'. Location: Eine karge Island-Landschaft mit schwarzen Stränden und Basaltsäulen. Model trägt avantgardistische Kleidung aus flüssigem Metall und organischen Stoffen. Beleuchtung: Die 'Goldene Stunde' mit extrem weichem, gerichtetem Licht. Kamera-Specs: Fujifilm GFX 100, f/2.8, Fokus auf die komplexen Texturen der Kleidung und die Poren der Haut. Die Bilder sollen wie ein Editorial für die Vogue aussehen.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 38</span></div>
+                <div class="prompt-content">Entwirf eine komplexe Weltraum-Station-Innenansicht. Stil: 'NASA-Punk' trifft auf Luxus-Yacht. Details: 1. Ein riesiges Panoramafenster mit Blick auf die Erde. 2. Interieur aus poliertem Holz, weißem Leder und gebürstetem Titan. 3. Überall kleine technische Details wie holografische Displays und Wartungsluken. 4. Beleuchtung: Eine Mischung aus kühlem Sternenlicht von außen und warmem, indirektem LED-Licht innen. Atmosphäre: Friedlich, technologisch fortschrittlich, einsam. 16:9 Format, Raytracing-Effekte, fotorealistisch.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 39</span></div>
+                <div class="prompt-content">Erstelle eine botanische Illustration eines fiktiven Ökosystems auf einem fremden Planeten. Stil: Ernst Haeckel's 'Kunstformen der Natur' kombiniert mit moderner Makrofotografie. Beschreibe Pflanzen mit biolumineszenten Adern, komplexen geometrischen Blattformen und Symbiosen mit insektenartigen Wesen. Der Hintergrund sollte ein vergilbtes Pergament sein, um den Charakter einer wissenschaftlichen Entdeckung aus dem 19. Jahrhundert zu wahren. Extrem hohe Detaildichte, feine Linienführung, dezente Aquarell-Farben.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 40</span></div>
+                <div class="prompt-content">Generiere ein cineastisches Key-Visual für einen Sci-Fi-Film. Szene: Ein riesiger, verlassener Roboter in einer dichten Dschungellandschaft, der von Moos und Lianen überwuchert ist. Ein kleines Kind steht davor und berührt die rostige Hand des Giganten. Beleuchtung: Lichtstrahlen (God Rays), die durch das Blätterdach brechen. Atmosphäre: Nostalgisch, hoffnungsvoll, gewaltig. Stil: Studio Ghibli Ästhetik in einer fotorealistischen Live-Action-Umgebung umgesetzt. Fokus auf den Kontrast zwischen der kalten Maschine und der lebendigen Natur.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kategorie: 3D-Bildgenerierung -->
+    <section class="category-section fade-in">
+        <div class="category-header">
+            <span class="grid-label">3D Design</span>
+            <h2>3D-Visualisierung</h2>
+        </div>
+
+        <h3 class="sub-category-title">Master Prompts</h3>
+        <div class="prompt-container">
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 41</span></div>
+                <div class="prompt-content">Ein isometrisches 3D-Rendering eines modernen Arbeitsplatzes, weiche Beleuchtung, Pastellfarben (aber professionell), Octane Render.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 42</span></div>
+                <div class="prompt-content">Ein detailliertes 3D-Modell einer futuristischen Drohne, metallische Oberflächen, Carbon-Texturen, 4k Auflösung.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 43</span></div>
+                <div class="prompt-content">Eine 3D-Visualisierung eines organisch geformten Pavillons aus Glas und Holz, platziert in einem digitalen Park.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 44</span></div>
+                <div class="prompt-content">Ein High-End-Produkt-Rendering einer mechanischen Tastatur, Fokus auf die Materialbeschaffenheit der Keycaps und RGB-Beleuchtung.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card master">
+                <div class="prompt-meta"><span class="prompt-tag">Master 45</span></div>
+                <div class="prompt-content">Eine abstrakte 3D-Komposition aus schwebenden geometrischen Körpern, die sich gegenseitig beeinflussen, physikalisch korrektes Licht.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+        </div>
+
+        <h3 class="sub-category-title">Ultra Mega Prompts</h3>
+        <div class="prompt-container">
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 46</span></div>
+                <div class="prompt-content">Erstelle ein fotorealistisches 3D-Rendering eines futuristischen Concept-Cars in einer minimalistischen Studio-Umgebung. Details: 1. Karosserie aus mattem Kohlenstofffaser-Verbundstoff. 2. Felgen mit komplexem, generativem Design. 3. Beleuchtung: Drei-Punkt-Beleuchtung mit Softboxen, die die Kurven des Autos perfekt betonen. 4. Boden aus poliertem schwarzem Beton mit dezenten Reflexionen. Software-Ästhetik: Keyshot oder Redshift. Fokus auf Material-Echtheit (Anisotropie, Rauheit) und eine extrem saubere Geometrie.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 47</span></div>
+                <div class="prompt-content">Entwirf eine komplette 3D-Umgebung für ein High-End-Virtual-Reality-Meeting. Thema: 'Der Garten im Wolkenkratzer'. Architektur: Offene Glasstrukturen, hängende Gärten, Wasserfälle, die zwischen den Etagen fließen. Beleuchtung: Natürliches Sonnenlicht, das durch volumetrische Wolken bricht. Materialien: Weißer Marmor, helles Eichenholz, gebürstetes Gold. Die gesamte Szene soll Ruhe und höchste Qualität ausstrahlen. Rendere in 8k mit maximalen Details bei der Vegetation und den Wasser-Reflektionen.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 48</span></div>
+                <div class="prompt-content">Generiere eine 3D-Explosionszeichnung einer komplexen mechanischen Kamera. Zeige alle Einzelteile (Linsen, Zahnräder, Verschluss, Gehäuse) in einer schwebenden Anordnung. Jedes Teil muss eine eigene, realistische Material-Textur haben. Hintergrund: Ein neutrales, dunkles Grau, um die Teile hervorzuheben. Füge technische Beschriftungen in einer sauberen Sans-Serif-Schrift hinzu. Beleuchtung: Technisch präzise, um jedes Detail sichtbar zu machen. Ästhetik: Industrielles Design-Portfolio.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 49</span></div>
+                <div class="prompt-content">Erstelle einen 3D-Charakter für ein AAA-Spiel. Typ: Ein erfahrener Raumfahrer. Details: 1. Raumanzug mit sichtbaren Gebrauchsspuren, Kratzern und Patina. 2. Helmvisier mit komplexen Reflexionen der Umgebung. 3. Gesichtszüge mit extremem Realismus (Hautporen, Falten, Augenreflexionen). 4. Rigging-ready Pose. Beleuchtung: Dramatisches Rim-Light, um die Silhouette vom dunklen Hintergrund abzuheben. Stil: Realismus-Level wie in 'Death Stranding' oder 'The Last of Us Part II'.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+            <div class="prompt-card ultra">
+                <div class="prompt-meta"><span class="prompt-tag">Ultra 50</span></div>
+                <div class="prompt-content">Konzipiere eine abstrakte 3D-Animation-Still, die den Datenfluss in einem neuronalen Netzwerk darstellt. Nutze Partikelsysteme, die wie leuchtende Glasfasern wirken. Die Fasern sollten sich zu komplexen Knotenpunkten verflechten. Materialien: Glas, Licht-Emission, metallische Reflexionen. Farbschema: Tiefes Schwarz als Basis mit Akzenten in Gold und Kupfer (kein Blau/Lila). Die Tiefe des Raums soll durch Unschärfe (Depth of Field) betont werden. Rendere mit maximaler Samples-Anzahl für rauschfreie Glasoberflächen.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Kopieren</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    &copy; 2026 The Prompt Archive. Kuratiert für professionelle Exzellenz.
+</footer>
+
+<script>
+    function copyPrompt(btn) {
+        const content = btn.previousElementSibling.innerText;
+        navigator.clipboard.writeText(content).then(() => {
+            const originalText = btn.innerText;
+            btn.innerText = 'Kopiert!';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.remove('copied');
+            }, 2000);
+        });
+    }
+
+    // Intersection Observer for fade-in effect
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(section => {
+        observer.observe(section);
+    });
+</script>
+
+</body>
+</html>
